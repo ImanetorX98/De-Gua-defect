@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "description": "Expected verification jobs and checks. The runner rejects missing, extra or duplicate check IDs. Evidence kinds: exact (identity proved in general), exact-sample (exact arithmetic at one sample point), diagnostic (high-precision numerics).",
+  "jobs": [
+    {
+      "id": "c6_karcher_expansion",
+      "script": "wolfram/c6_karcher_expansion.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "c6.karcher_equals_formula": "exact",
+        "c6.mutated_formula_rejected": "exact",
+        "c6.principal_frame": "exact",
+        "c6.vanishing_fixed_frame": "exact"
+      }
+    },
+    {
+      "id": "c6_classical_route",
+      "script": "wolfram/c6_classical_route.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "c6.classical_route_equals_theorem": "exact",
+        "c6.without_side_shortening_rejected": "exact",
+        "c6.side_shortening_term": "exact",
+        "sphere.right_triangle_area": "exact",
+        "sphere.hypotenuse_shortening": "exact"
+      }
+    },
+    {
+      "id": "space_form_check",
+      "script": "wolfram/space_form_check.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 1800,
+      "checks": {
+        "spaceform.c6": "exact",
+        "spaceform.c7_vanishes": "exact",
+        "spaceform.c8": "exact",
+        "spaceform.mcconnell_identity_sphere": "diagnostic",
+        "spaceform.mcconnell_wrong_sign_detected": "diagnostic"
+      }
+    },
+    {
+      "id": "c6_vanishing_and_examples",
+      "script": "wolfram/c6_vanishing_and_examples.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "c6.constant_curvature_any_shape": "exact",
+        "c6.schwarzschild_radial_frame_vanishes": "exact",
+        "c6.schwarzschild_tilted_frame_both_signs": "exact",
+        "c6.equal_tracefree_eigenvalues_vanish": "exact"
+      }
+    },
+    {
+      "id": "comparison_and_rigidity",
+      "script": "wolfram/comparison_and_rigidity.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "rigidity.counterexample_equal_edges": "exact",
+        "rigidity.strictly_positive_perturbation": "exact",
+        "rigidity.product_example_eigenvalues": "exact",
+        "rigidity.principal_frames_see_scalar": "exact",
+        "rigidity.isotropic_negative": "exact",
+        "rigidity.scan_isotropic_nonpositive": "diagnostic",
+        "rigidity.scan_anisotropic_positive": "diagnostic"
+      }
+    },
+    {
+      "id": "c7_general",
+      "script": "wolfram/c7_general.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "c7.karcher_equals_geodesic_boundary": "exact",
+        "c7.divisible_by_abc": "exact",
+        "c7.schwarzschild_radial_frame": "exact",
+        "c7.without_boundary_term_rejected": "exact"
+      }
+    },
+    {
+      "id": "c7_invariant_form",
+      "script": "wolfram/c7_invariant_form.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "c7.bianchi_space_spin_3_2_1": "exact",
+        "c7.projections_complete": "exact",
+        "c7.closed_form_matches_kernel": "exact",
+        "c7.wrong_weight_rejected": "exact",
+        "c7.weight_W_tracefree": "exact",
+        "c7.equal_edges_formula": "exact",
+        "c7.equal_edges_no_cotton_york": "exact",
+        "c7.every_spin_detected": "exact"
+      }
+    },
+    {
+      "id": "c7_vanishing_kernel",
+      "script": "wolfram/c7_vanishing_kernel.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "c7.kernel_rank_12": "exact",
+        "c7.statement_tensors_in_kernel": "exact",
+        "c7.statement_tensors_span_kernel": "exact",
+        "c7.outside_kernel_rejected": "exact"
+      }
+    },
+    {
+      "id": "schwarzschild_normal_coordinates",
+      "script": "wolfram/schwarzschild_normal_coordinates.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "jet.order0_identity": "exact",
+        "jet.order1_vanishes": "exact",
+        "jet.h2": "exact",
+        "jet.h3": "exact",
+        "jet.h4": "exact",
+        "jet.wrong_h4_coefficient_rejected": "exact"
+      }
+    },
+    {
+      "id": "pennec_displacement",
+      "script": "wolfram/pennec_displacement.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "karcher.quartic_displacement_matches_pennec": "exact",
+        "karcher.wrong_pennec_coefficient_rejected": "exact"
+      }
+    },
+    {
+      "id": "produce_c7_pennec",
+      "script": "wolfram/produce_c7_pennec.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "data.c7_pennec_written": "exact",
+        "jet.gavrilov_metric_coefficients": "exact"
+      }
+    },
+    {
+      "id": "produce_c8_quadratic",
+      "script": "wolfram/produce_c8_quadratic.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "data.c8_quadratic_written": "exact"
+      }
+    },
+    {
+      "id": "produce_c8_linear",
+      "script": "wolfram/produce_c8_linear.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "data.c8_linear_written": "exact"
+      }
+    },
+    {
+      "id": "produce_c8_quadratic_equal_edges",
+      "script": "wolfram/produce_c8_quadratic_equal_edges.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "data.c8_quadratic_equal_edges_written": "exact"
+      }
+    },
+    {
+      "id": "build_coefficient_tables",
+      "script": "python/build_coefficient_tables.py",
+      "engine": "python",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "tables.c8_quadratic_equal_edges_direct": "exact",
+        "tables.c7_schwarzschild": "exact",
+        "tables.c8_space_form": "exact",
+        "tables.c7_equal_edges_compact": "exact",
+        "tables.sizes": "exact"
+      }
+    },
+    {
+      "id": "kerr_newman_de_sitter_sample",
+      "script": "python/kerr_newman_de_sitter_sample.py",
+      "engine": "python",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 1800,
+      "checks": {
+        "knds.double_contraction_vanishes": "exact-sample",
+        "knds.sample_written": "exact-sample"
+      }
+    },
+    {
+      "id": "structure_checks",
+      "script": "python/structure_checks.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "tables.homogeneity": "exact",
+        "tables.permutation_symmetry": "exact",
+        "tables.wrong_degree_rejected": "exact"
+      }
+    },
+    {
+      "id": "c8_equal_edges_compact",
+      "script": "python/c8_equal_edges_compact.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "c8.equal_edges_quadratic_Q": "exact",
+        "c8.equal_edges_linear_laplacian_omega": "exact",
+        "c8.wrong_Q_rejected": "exact"
+      }
+    },
+    {
+      "id": "boundary_flux_c7_c8",
+      "script": "python/boundary_flux_c7_c8.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 1800,
+      "checks": {
+        "flux.c7_matches_table": "exact",
+        "flux.c7_closed_form_matches_table": "exact",
+        "flux.wrong_closed_form_rejected": "exact",
+        "flux.c8_quadratic_matches_table": "exact",
+        "flux.c8_linear_matches_table": "exact"
+      }
+    },
+    {
+      "id": "kerr_newman_de_sitter_audit",
+      "script": "python/kerr_newman_de_sitter_audit.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 1800,
+      "checks": {
+        "knds.audit_B_11": "exact-sample",
+        "knds.audit_B_12": "exact-sample",
+        "knds.audit_B_13": "exact-sample",
+        "knds.audit_B_22": "exact-sample",
+        "knds.audit_B_23": "exact-sample",
+        "knds.audit_B_33": "exact-sample",
+        "knds.audit_C6": "exact-sample",
+        "knds.audit_C7": "exact-sample",
+        "knds.audit_C8": "exact-sample",
+        "knds.audit_only_double_contraction_exact": "exact-sample"
+      }
+    },
+    {
+      "id": "kerr_newman_de_sitter_karcher",
+      "script": "wolfram/kerr_newman_de_sitter_karcher.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "knds.karcher_c8_matches_tables": "exact-sample",
+        "knds.perturbed_prediction_rejected": "exact-sample"
+      }
+    },
+    {
+      "id": "compare_pipelines",
+      "script": "wolfram/compare_pipelines.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 1800,
+      "checks": {
+        "pipelines.c7_agree": "exact",
+        "pipelines.c8_linear_agree_mod_double_contraction": "exact",
+        "pipelines.c8_quadratic_agree": "exact",
+        "pipelines.c8_quadratic_perturbation_rejected": "exact"
+      }
+    },
+    {
+      "id": "ltb_coefficients",
+      "script": "wolfram/ltb_coefficients.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "ltb.B_diagonal_Kperp_Krad": "exact",
+        "ltb.bianchi_div_B": "exact",
+        "ltb.c7_equal_edges_compact": "exact",
+        "ltb.schwarzschild": "exact",
+        "ltb.flrw": "exact",
+        "ltb.flat_slice_vanishes": "exact",
+        "ltb.hamiltonian_constraint": "exact",
+        "ltb.wrong_schwarzschild_c8_rejected": "exact"
+      }
+    },
+    {
+      "id": "ltb_crosscheck",
+      "script": "python/ltb_crosscheck.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "ltbx.div_b_1": "exact",
+        "ltbx.div_b_2": "exact",
+        "ltbx.div_b_3": "exact",
+        "ltbx.omega8": "exact",
+        "ltbx.double_contraction": "exact",
+        "ltbx.c6_table": "exact",
+        "ltbx.c7_table_arbitrary_ratios": "exact",
+        "ltbx.c7_anisotropy_form": "exact",
+        "ltbx.c8_table_equal_edges": "exact",
+        "ltbx.reduced_bianchi_in_coordinates": "exact",
+        "ltbx.c6_vs_wolfram_extraction": "exact",
+        "ltbx.c7_vs_wolfram_extraction": "exact",
+        "ltbx.c8_equal_edges_vs_wolfram_extraction": "exact",
+        "ltbx.schwarzschild_c6": "exact",
+        "ltbx.schwarzschild_c7": "exact",
+        "ltbx.schwarzschild_c8": "exact",
+        "ltbx.flrw_c6": "exact",
+        "ltbx.flrw_c7": "exact",
+        "ltbx.flrw_c8": "exact",
+        "ltbx.e_0_c6": "exact",
+        "ltbx.e_0_c7": "exact",
+        "ltbx.e_0_c8": "exact",
+        "ltbx.hamiltonian_constraint": "exact",
+        "ltbx.trace_free_radial_gauss_equation": "exact",
+        "ltbx.physical_anisotropy": "exact",
+        "ltbx.divergence_of_electric_weyl": "exact",
+        "ltbx.codazzi_off_shell": "exact",
+        "ltbx.parabolic_example_density_gradient": "exact"
+      }
+    },
+    {
+      "id": "spherical_slices",
+      "script": "wolfram/spherical_slices.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "sph.deltaK_equals_R_dR_e": "exact",
+        "sph.scal_total_derivative": "exact",
+        "sph.deltaK_from_q_average": "exact",
+        "sph.A_equals_12R_dR_c": "exact",
+        "sph.c7_radial_form": "exact",
+        "sph.gauss_law_c6": "exact",
+        "sph.wrong_radial_weight_rejected": "exact",
+        "cfl.scal_zero_radius": "exact",
+        "cfl.A_zero_radius": "exact",
+        "cfl.printed_values": "exact",
+        "gbh.A_zero_R_star": "diagnostic",
+        "gbh.deltaK_negative_sampled": "diagnostic",
+        "gbh.RE_decays": "diagnostic"
+      }
+    },
+    {
+      "id": "dust_slices",
+      "script": "wolfram/dust_slices.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "dust.anisotropy_density_and_shear": "exact",
+        "dust.shear_term_total_derivative": "exact",
+        "dust.hamiltonian_scal": "exact",
+        "dust.electric_weyl_radial": "exact",
+        "dust.electric_weyl_wrong_sign_rejected": "exact",
+        "dust.e1_slopes": "exact",
+        "dust.e1_slopes_gbh_parametrisation": "exact"
+      }
+    },
+    {
+      "id": "regular_and_cusped_centre",
+      "script": "wolfram/regular_and_cusped_centre.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "centre.isotropic_first_jet_vanishes": "exact",
+        "centre.c6_series": "exact",
+        "centre.c7_series": "exact",
+        "centre.c8_cusp_pole": "exact",
+        "centre.c8_regular_limit": "exact",
+        "centre.wrong_c7_limit_rejected": "exact",
+        "gbh.centre_e1": "diagnostic",
+        "gbh.centre_c7_limit": "diagnostic",
+        "gbh.centre_rc8_limit": "diagnostic"
+      }
+    },
+    {
+      "id": "independent_spherical_identities",
+      "script": "python/independent_spherical_identities.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "sph_ind.deltaK_is_R_de": "exact",
+        "sph_ind.scal_from_RE": "exact",
+        "sph_ind.scal_and_deltaK": "exact",
+        "sph_ind.scal_total_derivative": "exact",
+        "sph_ind.c7_script_A_form": "exact",
+        "sph_ind.gauss_law_density": "exact",
+        "sph_ind.c6_mean_plus_fluctuation": "exact",
+        "sph_ind.dust_deltaK_kinematic": "exact",
+        "sph_ind.dust_deltaK_gradient": "exact",
+        "sph_ind.dust_hamiltonian": "exact",
+        "sph_ind.centre_c6_series": "exact",
+        "sph_ind.centre_c7_limit": "exact",
+        "sph_ind.centre_c7_regular_slope": "exact",
+        "sph_ind.centre_c8_cusp": "exact",
+        "sph_ind.centre_c8_regular": "exact",
+        "sph_ind.centre_c7_equal_edges_e3": "exact"
+      }
+    },
+    {
+      "id": "example_gbh",
+      "script": "wolfram/example_gbh.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "gbh.c6_zero_shell": "diagnostic",
+        "gbh.deltaK_negative_rows": "diagnostic",
+        "gbh.share_ranges": "diagnostic",
+        "gbh.relative_defect_terms": "diagnostic"
+      }
+    },
+    {
+      "id": "example_mkmr",
+      "script": "wolfram/example_mkmr.wl",
+      "engine": "wolfram",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "mkmr.matching_defects": "diagnostic",
+        "mkmr.outer_zero_and_persistent_jump": "diagnostic",
+        "mkmr.initial_c6_density": "exact",
+        "mkmr.initial_c6_zero": "diagnostic",
+        "mkmr.initial_A_zero_at_peak": "exact",
+        "mkmr.initial_e1": "diagnostic",
+        "mkmr.evolved_identities": "diagnostic",
+        "mkmr.evolved_c6_zeros": "diagnostic",
+        "mkmr.evolved_A_zeros": "diagnostic",
+        "mkmr.shear_share": "diagnostic",
+        "mkmr.gauss_cumulative": "diagnostic",
+        "mkmr.local_scale_today": "diagnostic"
+      }
+    },
+    {
+      "id": "independent_gbh_and_centre",
+      "script": "python/independent_gbh_and_centre.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "gbh_ind.table_agreement": "diagnostic",
+        "gbh_ind.share_ranges": "diagnostic",
+        "gbh_ind.c6_zero_shell": "diagnostic",
+        "gbh_ind.c7_negative_sampled": "diagnostic",
+        "gbh_ind.relative_defect_terms": "diagnostic",
+        "gbh_ind.analytic_bounds": "exact",
+        "gbh_ind.deltaK_negative_all_R": "exact",
+        "gbh_ind.c7_threshold": "diagnostic",
+        "gbh_ind.RE_at_40Gpc": "diagnostic",
+        "gbh_ind.rho_decreasing_at_10Gpc": "diagnostic",
+        "gbh_ind.cfl_thresholds": "diagnostic",
+        "gbh_ind.centre_c7_limits": "diagnostic"
+      }
+    },
+    {
+      "id": "independent_mkmr",
+      "script": "python/independent_mkmr.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "mkmr_ind.matching_defects": "diagnostic",
+        "mkmr_ind.table_agreement": "diagnostic",
+        "mkmr_ind.c6_zeros": "diagnostic",
+        "mkmr_ind.A_zeros": "diagnostic",
+        "mkmr_ind.shear_share": "diagnostic",
+        "mkmr_ind.gauss_cumulative": "diagnostic",
+        "mkmr_ind.local_scale_today": "diagnostic",
+        "mkmr_ind.outer_zero_and_persistent_jump": "diagnostic"
+      }
+    },
+    {
+      "id": "comparison_guards",
+      "script": "python/comparison_guards.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "guard.compare_unaltered": "exact",
+        "guard.compare_nan_interior_cell": "exact",
+        "guard.compare_plus_infinity": "exact",
+        "guard.compare_minus_infinity": "exact",
+        "guard.compare_cell_plus_one": "exact",
+        "guard.compare_cell_relative_1e-9": "exact",
+        "guard.compare_raw_file_missing": "exact",
+        "guard.compare_extra_stale_file": "exact",
+        "guard.compare_coefficient_table_byte_change": "exact",
+        "guard.compare_overflow_literal_both_copies": "exact"
+      }
+    },
+    {
+      "id": "runner_guards",
+      "script": "python/runner_guards.py",
+      "engine": "python",
+      "profiles": [
+        "quick",
+        "full",
+        "release"
+      ],
+      "timeout_s": 900,
+      "checks": {
+        "guard.runner_empty_job_list": "exact",
+        "guard.runner_no_job_for_profile": "exact",
+        "guard.runner_duplicate_job_id": "exact",
+        "guard.runner_unknown_evidence_kind": "exact",
+        "guard.runner_job_id_not_a_string": "exact",
+        "guard.runner_infinite_timeout": "exact",
+        "guard.runner_profiles_not_strings": "exact",
+        "guard.runner_missing_script": "exact",
+        "guard.runner_malformed_manifest": "exact",
+        "guard.runner_expected_check_absent": "exact",
+        "guard.runner_nonempty_regeneration_dir": "exact",
+        "guard.runner_valid_relative_output_dir": "exact"
+      }
+    },
+    {
+      "id": "compare_regenerated_data",
+      "script": "python/compare_regenerated_data.py",
+      "engine": "python",
+      "profiles": [
+        "full",
+        "release"
+      ],
+      "timeout_s": 600,
+      "checks": {
+        "data.all_files_regenerated": "exact",
+        "data.no_nonfinite_numbers": "exact",
+        "data.regenerated_equals_shipped": "exact",
+        "data.ltb_coefficients_equal_shipped": "exact",
+        "data.gbh_table_equal_shipped": "diagnostic",
+        "data.mkmr_slices_equal_shipped": "diagnostic",
+        "data.other_files_identical": "exact"
+      }
+    }
+  ]
+}

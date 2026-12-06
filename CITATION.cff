@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "De-Gua-defect: the de Gua defect of small trirectangular Karcher tetrahedra in Riemannian three-manifolds"
+type: software
+authors:
+  - family-names: Rosignoli
+    given-names: Iman
+    affiliation: "Università degli Studi di Pavia"
+    orcid: "https://orcid.org/0009-0004-4536-0285"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - de Gua theorem
+  - Riemannian geometry
+  - Karcher mean
+  - Riemannian simplices
+  - curvature expansion
+  - Lemaitre-Tolman-Bondi
+abstract: >-
+  Manuscript and verification code for the local expansion of the de Gua defect
+  D^2 - A_1^2 - A_2^2 - A_3^2 of small trirectangular tetrahedra with Karcher
+  faces in a Riemannian three-manifold, through order eight in the edge scale,
+  with corollaries on comparison and rigidity, spherically symmetric slices and
+  Lemaitre-Tolman-Bondi dust models.

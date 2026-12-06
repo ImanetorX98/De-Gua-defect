@@ -1,0 +1,541 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rm}{\mathcal{R}}
+\newcommand{\Scal}{\mathrm{Scal}}
+\newcommand{\Ric}{\mathrm{Ric}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CY}{\mathrm{CY}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\codedoi}{(DOI to be assigned at deposit)}
+
+\title[A local de Gua defect in Riemannian three-manifolds]{The de Gua defect of small trirectangular Karcher tetrahedra\\ in Riemannian three-manifolds}
+\author{Iman Rosignoli}
+\address{Universit\`a degli Studi di Pavia, Italy}
+\urladdr{https://orcid.org/0009-0004-4536-0285}
+\date{Draft, 2 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+In Euclidean space the face areas of a tetrahedron with three mutually orthogonal edges at a vertex satisfy de Gua's theorem $D^2=A_1^2+A_2^2+A_3^2$. We consider the same configuration in a smooth Riemannian three-manifold: three geodesic edges of lengths $L\alpha,L\beta,L\gamma$ leave a point $p$ along an orthonormal frame, and each face is the Riemannian barycentric (Karcher) simplex of its vertices. We prove that the defect $\Delta=D^2-A_1^2-A_2^2-A_3^2$ has a local expansion $C_6L^6+C_7L^7+C_8L^8+O(L^9)$, and we give the coefficients as universal expressions in the curvature at $p$ and in its first two covariant derivatives. The first coefficient is linear in the curvature operator. In a principal frame it equals $-\alpha^2\beta^2\gamma^2\Scal(p)/48$. The second is linear in $\nabla\Rm$. Its decomposition into irreducible parts involves the totally symmetric trace-free part of $-\nabla\Ric$, the Cotton--York tensor and $\nabla\Scal$, with explicit shape-dependent weights. We characterise the vanishing of $C_6$ and $C_7$ for all shapes and orientations. As an application, the local inequality $\Delta\le\Delta_\kappa$ with the space-form defect, for every fixed shape and orientation, forces isotropic curvature at the base point. When it holds at every point of a connected three-manifold, it is equivalent to constant sectional curvature $K\ge\kappa$. In a radial frame on spherically symmetric slices, the leading coefficients are expressed through the areal radius, $E=\tfrac12(|\nabla R|^2-1)$ and its radial derivatives. This gives a Gauss law for $C_6$, the existence of a sphere on which $C_6$ vanishes under suitable boundary conditions, a sign criterion for $C_7$ over all shapes, and the behaviour at regular and cusped centres. For Lema\^itre--Tolman--Bondi dust these statements take a kinematic form, which we illustrate on three void and swiss-cheese profiles from the literature. The higher coefficients are obtained with computer-assisted exact algebra, which we describe and make reproducible.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and conventions}\label{sec:setting}
+
+Let $(M,g)$ be a smooth Riemannian manifold of dimension three, $p\in M$, and let $(e_1,e_2,e_3)$ be a positively oriented $g$-orthonormal frame of $T_pM$. Fix shape ratios $\alpha,\beta,\gamma>0$ and a scale $L>0$, and write $a=L\alpha$, $b=L\beta$, $c=L\gamma$. The vertices are
+\[
+q_0=p,\qquad q_1=\exp_p(a e_1),\qquad q_2=\exp_p(b e_2),\qquad q_3=\exp_p(c e_3).
+\]
+
+\begin{definition}[Karcher faces]\label{def:faces}
+Choose a sufficiently small strongly convex normal ball $U$ about $p$ such that $\operatorname{Hess}_x\big(\tfrac12 d_g(x,q)^2\big)$ is positive definite for $x,q\in U$; the same $U$ is used throughout. For three vertices $x_0,x_1,x_2\in U$ and barycentric weights $\lambda$ in the closed standard simplex $\Delta^2$, let
+\[
+F(\lambda)=\operatorname*{argmin}_{x\in U}\ \tfrac12\sum_{i}\lambda_i\, d_g(x,x_i)^2 .
+\]
+The face with vertices $x_0,x_1,x_2$ is the map $F:\Delta^2\to U$ \cite{DVW}. We call the configuration \emph{locally admissible} if, in $U$, the minimiser is unique and non-degenerate for every $\lambda$ and every face is an immersion. Nothing is assumed about critical points outside $U$.
+\end{definition}
+
+Let $D$ be the area of the face opposite $p$, and $A_1,A_2,A_3$ those of the faces through $p$ whose initial planes are $e_2\wedge e_3$, $e_3\wedge e_1$, $e_1\wedge e_2$. Areas are computed with the induced metric. The \emph{de Gua defect} is
+\[
+\Delta(L)=D^2-A_1^2-A_2^2-A_3^2 .
+\]
+
+\subsection*{Curvature conventions}
+We use the sign for which $\Rm(u,v,u,v)=K(u,v)\,|u\wedge v|^2$, with $K>0$ on the round sphere. In dimension three we encode $\Rm$ by the symmetric operator $B$ on bivectors, identified with vectors by the Hodge star, through
+\[
+\Rm(u,v,w,z)=(u\times v)^{\!\top} B\,(w\times z).
+\]
+Equivalently $B=\tfrac12\Scal\,g-\Ric$, so $\Scal=2\tr B$ and $B=K\,\mathrm{id}$ in constant curvature $K$. All tensors are evaluated at $p$ and expressed in the edge frame. We write
+\[
+P_{mij}=(\nabla_mB)_{ij},\qquad K_{mn|ij}=\big(\nabla_{(m}\nabla_{n)}B\big)_{ij}.
+\]
+The contracted Bianchi identity reads $\nabla^iB_{ij}=0$, since $B$ is minus the Einstein tensor. For the symmetrised second jet, $\sum_m K_{nm|mj}=\tfrac12\sum_m([\nabla_m,\nabla_n]B)_{mj}$, which is quadratic in $B$. Its double contraction $\sum_{m,n}K_{mn|mn}$ vanishes exactly: exchange the summed indices and use the symmetry of $B$.
+
+For $T=\nabla B$ restricted by the Bianchi identity we use three quantities:
+\begin{itemize}
+\item $S_{ijk}$, the totally symmetric trace-free part of $T$;
+\item $\CY_{ij}=\Sym_{ij}\,\varepsilon_{ikl}(\nabla_kB)_{lj}$, with $\varepsilon_{123}=+1$; it equals minus the Cotton--York tensor $\varepsilon^{ikl}\nabla_k(\Ric_l{}^{j}-\tfrac14\Scal\,\delta_l^{j})$;
+\item $\nabla\Scal=2\tr\nabla B$.
+\end{itemize}
+Under $SO(3)$ the space of admissible $T$ (dimension $15$) splits without multiplicity into spin $3$ ($S$, dimension $7$), spin $2$ ($\CY$, dimension $5$) and spin $1$ ($\nabla\Scal$, dimension $3$).
+
+\subsection*{Shape polynomials}
+Write $(a_1,a_2,a_3)=(\alpha,\beta,\gamma)$ and set
+\[
+H=\alpha^2+\beta^2+\gamma^2,\qquad N=(\beta\gamma,\gamma\alpha,\alpha\beta),\qquad d=(\beta^2-\gamma^2,\ \gamma^2-\alpha^2,\ \alpha^2-\beta^2).
+\]
+Up to the factor $L^2$, $N$ is twice the vector area of the flat opposite face. For distinct indices $\{k,l,m\}=\{1,2,3\}$ define the totally symmetric trace-free tensor $W$, the symmetric trace-free matrix $Y$ and the vector $w$ by
+\begin{align*}
+W_{kkk}&=-\tfrac{1}{150}N_k(H-a_k^2), & W_{kkl}&=\tfrac{1}{3600}N_l(17a_k^2+7a_m^2), & W_{123}&=\tfrac{1}{360}(2H^2-|N|^2),\\
+Y_{kk}&=\tfrac{1}{360}d_k(4H-a_k^2), & Y_{lm}&=-\tfrac{1}{720}N_kd_k, & w_k&=-\tfrac{1}{1200}N_k(2H+3a_k^2).
+\end{align*}
+
+\section{Main result}\label{sec:main}
+
+\begin{theorem}[Local de Gua defect]\label{thm:main}
+In the setting of Section~\ref{sec:setting}, there is $L_0>0$, depending on $(M,g)$, $p$, the frame and the ratios, such that for $0<L<L_0$ the configuration is locally admissible and
+\[
+\Delta(L)=C_6L^6+C_7L^7+C_8L^8+O(L^9)\qquad(L\to0^+).
+\]
+The coefficients are as follows.
+\begin{enumerate}
+\item[(i)] $\displaystyle C_6=-\frac{\alpha^2\beta^2\gamma^2}{24}\tr B+\frac{H}{12}\big(\alpha\beta\gamma^2B_{12}+\alpha\beta^2\gamma B_{13}+\alpha^2\beta\gamma B_{23}\big).$
+\item[(ii)] $\displaystyle C_7=\alpha\beta\gamma\Big[\sum_{i,j,k}W_{ijk}S_{ijk}+\tr(Y\,\CY)+w\cdot\nabla\Scal\Big].$
+\item[(iii)] $C_8=\mathcal Q_{\alpha\beta\gamma}(B)+\sum_{m\le n,\ i\le j}\mathcal W^{\,mn|ij}_{\alpha\beta\gamma}\,K_{mn|ij}$. Here $\mathcal Q$ is a quadratic form in the six components of $B$, and the sum is linear in the components of the symmetrised second jet. The weights $\mathcal W^{mn|ij}_{\alpha\beta\gamma}$ depend only on the shape. All coefficients are listed in the supplementary file \texttt{tabelle\_coefficienti.json}. The $21$ coefficients of $\mathcal Q$ are rational functions of $(\alpha,\beta,\gamma)$ whose denominators are positive integer multiples of $|N|^2=\alpha^2\beta^2+\beta^2\gamma^2+\gamma^2\alpha^2$. The $36$ weights $\mathcal W$ are polynomials with rational coefficients. Here $\Delta_g=\tr_g\nabla^2$. For $\alpha=\beta=\gamma=1$, with $\mathsf d=(B_{11},B_{22},B_{33})$ and $\mathsf o=(B_{23},B_{13},B_{12})$,
+\[
+C_8=\mathcal Q(B)-\frac{\Delta_g\Scal}{1440}+\Omega_8,
+\]
+\begin{multline*}
+\mathcal Q(B)=\frac{1}{25920}\Big[-65\textstyle\sum\mathsf d_i^2-610\sum_{i<j}\mathsf d_i\mathsf d_j+156\sum\mathsf o_i^2+1160\sum_{i<j}\mathsf o_i\mathsf o_j\\
++628\big(\textstyle\sum\mathsf d_i\big)\big(\sum\mathsf o_i\big)+1248\sum\mathsf d_i\mathsf o_i\Big],
+\end{multline*}
+\[
+\Omega_8=\frac1{720}\sum_{i<j}\Big[2\big(K_{ii|ij}+K_{jj|ij}+7K_{kk|ij}\big)-4\big(K_{ij|ii}+K_{ij|jj}\big)-K_{ij|kk}+4\big(K_{ij|ik}+K_{ij|jk}\big)\Big],
+\]
+where $k$ is the index distinct from $i,j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+For equal edges, (ii) reduces to
+\[
+C_7=\tfrac1{24}S(n,n,n)+\tfrac1{20}\sum_kS(e_k,e_k,e_k)-\tfrac{3}{400}\,n\cdot\nabla\Scal,\qquad n=e_1+e_2+e_3 .
+\]
+The Cotton--York tensor does not appear, because $Y\propto d=0$.
+\end{remark}
+
+\begin{remark}[Constant curvature]
+For $B=K\,\mathrm{id}$, Theorem~\ref{thm:main} gives $C_6=-K\alpha^2\beta^2\gamma^2/8$, $C_7=0$ and $C_8=-5K^2\alpha^2\beta^2\gamma^2H/192$ (so $C_8=-5K^2/64$ for equal edges). In a local space-form model, reflection in the totally geodesic plane through the three vertices fixes the local Karcher mean by uniqueness, in a small invariant ball containing both the minimiser and its image. The face lies in that plane, its boundary consists of the three geodesic sides, and for small $L$ the rescaled map is $C^1$-close to the injective affine map; hence the face is the geodesic triangle. For unit curvature the identity recorded by McConnell \cite{Blue} is $\cos(D/2)=\prod_i\cos(A_i/2)\pm\prod_i\sin(A_i/2)$, with the plus sign on the sphere and the minus sign in hyperbolic space. Restoring the curvature scale, its expansion gives $\Delta=-KA_1A_2A_3-\frac{K^2}{12}\sum_{i<j}A_i^2A_j^2+O(L^{10})$, in agreement with the values above. The hyperbolic case of this identity is used by Abrosimov and Stepanishchev \cite{AS23}. Theorem~\ref{thm:main} recovers the space-form case at $B=K\,\mathrm{id}$. For general curvature it also includes the off-diagonal components of $B$ in $C_6$, and the derivative-dependent coefficient $C_7$, which vanishes in a space form. As an independent check, we computed the four areas exactly on $S^3$ by spherical trigonometry and recovered $C_6$, $C_7=0$ and $C_8$ above, as well as McConnell's identity with the plus sign.
+\end{remark}
+
+\section{Cancellation corollaries}\label{sec:corollaries}
+
+\begin{corollary}[Principal frames]\label{cor:principal}
+If the edge frame diagonalises $\Ric(p)$, equivalently $B(p)$, then
+\[
+C_6=-\frac{\alpha^2\beta^2\gamma^2}{48}\Scal(p).
+\]
+More generally, for any frame, let $A_f^0$ be the Euclidean areas of the flat faces and $K_f$ the sectional curvature at $p$ of the plane of face $f$. Then
+\[
+C_6L^6=-\frac{\Scal(p)}{6}A_1^0A_2^0A_3^0+\frac{L^2H}{6}\Big[K_D\,(D^0)^2-\sum_iK_i\,(A_i^0)^2\Big].
+\]
+\end{corollary}
+
+\begin{remark}[A classical route to $C_6$]\label{rem:classicalC6}
+Formula (i) also follows from classical small-triangle expansions and a low-order estimate for the Karcher faces. By Lemma~\ref{lem:distance}, the squared sides of the opposite face are $L^2(a_i^2+a_j^2)-\tfrac13B_{kk}L^4a_i^2a_j^2+O(L^5)$, where $\{i,j,k\}=\{1,2,3\}$ and $(a_1,a_2,a_3)=(\alpha,\beta,\gamma)$. Heron's formula gives the contribution $-\alpha^2\beta^2\gamma^2\tr B\,L^6/12+O(L^7)$ to the squared Euclidean comparison area of the opposite face. In ambient normal coordinates each Karcher face has the form $F_L=Lz+O_{C^3}(L^3)$ with $z$ affine (Lemma~\ref{lem:construction}). Its second fundamental form is therefore $O(L)$, and the Gauss equation gives intrinsic curvature $K_f(p)+O(L)$, where $K_f(p)$ is the ambient sectional curvature of the limiting face plane. Its boundary sides are ambient geodesics contained in the face, hence intrinsic geodesics. The small-triangle expansion of \cite[p.~131]{Hormander}, applied uniformly to these fixed non-degenerate shapes, gives $A_f=A_f^{\mathrm E}\big(1+K_f(p)\sum_j\ell_j^2/24\big)+O(L^5)$, where $A_f^{\mathrm E}$ is the Euclidean area with the same geodesic side lengths $\ell_j$. The corresponding correction to the defect is $\tfrac{L^6}{24}\big[H\,N^\top BN-\sum_iN_i^2B_{ii}(H-a_i^2)\big]+O(L^7)$. For the incident faces, the side-length correction to Heron's formula has no term of degree six, since the limiting triangle is right-angled. Adding the two contributions gives (i); we also checked the algebra symbolically. Thus $C_6$ can be recovered from classical triangle geometry, while the higher-jet calculations in Theorem~\ref{thm:main} concern $C_7$ and $C_8$.
+\end{remark}
+
+\begin{corollary}[Vanishing of $C_6$]\label{cor:C6}
+\begin{enumerate}
+\item[(a)] In a fixed frame, $C_6=0$ for all ratios $\alpha,\beta,\gamma>0$ if and only if $B(p)$ is diagonal and $\Scal(p)=0$.
+\item[(b)] $C_6=0$ for all ratios and all orientations of the frame if and only if $\Rm(p)=0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Vanishing of $C_7$]\label{cor:C7}
+\begin{enumerate}
+\item[(a)] $C_7=0$ for all ratios and all orientations if and only if $\nabla\Rm(p)=0$.
+\item[(b)] In a fixed frame, $C_7=0$ for all ratios if and only if
+\[
+\nabla_1B=\mathrm{diag}(0,\mu_1,-\mu_1),\qquad \nabla_2B=\mathrm{diag}(\mu_2,0,-\mu_2),\qquad \nabla_3B=\mathrm{diag}(\mu_3,-\mu_3,0)
+\]
+for some $\mu_i\in\R$. In particular $\nabla\Scal(p)=0$.
+\item[(c)] For equal edges, $C_7$ is independent of the Cotton--York tensor in every orientation.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Spatial slices]
+Theorem~\ref{thm:main} is intrinsic. It applies to the induced metric $h$ of any spacelike hypersurface $\Sigma$ of a Lorentzian four-manifold, with edges that are geodesics of $h$. The choice of $\Sigma$ is part of the data. If the spacetime satisfies Einstein's equation with cosmological constant $\Lambda$ (units $G=c=1$), the Hamiltonian constraint gives $\Scal_h=16\pi\rho+2\Lambda+|K|_h^2-(\tr_hK)^2$, where $\rho=T(n,n)$ for the unit timelike normal $n$ and $K$ is the extrinsic curvature of the slice. For example, on the static slice of Schwarzschild ($r>2M$, outward radial first edge, tangential second and third edges) one has $C_6=0$ and
+\[
+C_7=\frac{M\sqrt{1-2M/r}}{10\,r^4}\,\alpha\beta^2\gamma^2(\beta^2+\gamma^2).
+\]
+Only the spin-$3$ part contributes, because the slice is conformally flat and scalar-flat.
+\end{remark}
+
+
+\section{Comparison with space forms and rigidity}\label{sec:rigidity}
+
+For $\kappa\in\R$ let $\Delta_\kappa(L)=\Delta_\kappa(L;\alpha,\beta,\gamma)$ denote the de Gua defect of the trirectangular tetrahedron with edges $L\alpha,L\beta,L\gamma$ in the simply connected space form of curvature $\kappa$, for $L$ small. Its faces are the geodesic triangles (Remark after Theorem~\ref{thm:main}), and $\Delta_\kappa(L)=-\kappa\alpha^2\beta^2\gamma^2L^6/8+O(L^8)$. For $p\in M$ and a positively oriented orthonormal frame $e$ at $p$ write $\Delta_{p,e}(L)$ for the defect of Section~\ref{sec:setting}. For right geodesic hinges, Su, Sun and Wang characterise curvature bounds by a local comparison of the model angle determined by the three side lengths, in complete CBB-type Alexandrov spaces \cite{SSW}. Their comparison uses a two-dimensional model and applies in particular to complete Riemannian manifolds. In dimension two, Su, Sun and Wang also prove a Toponogov-type area comparison: on a complete surface of curvature $\ge k$, an areable geodesic triangle, that is one bounding a simply connected domain, has area at least that of the triangle with the same side lengths in the model surface of curvature $k$ \cite[Theorem~A]{SSW13}. That comparison concerns one triangle at a time. The de Gua defect is a signed combination of four face areas. Metric characterisations of constant curvature and of curvature bounds through small configurations of points are surveyed in \cite{Berger85}, together with the work \cite{Berger81} cited there. For the areas of the four faces the situation is different.
+
+\begin{proposition}[Local comparison]\label{prop:localcomparison}
+Let $X=B(p)-\kappa\,\mathrm{id}$.
+\begin{enumerate}
+\item[(a)] If $X=c\,\mathrm{id}$ with $c>0$, then for every frame and every shape $\Delta_{p,e}(L)<\Delta_\kappa(L)$ for all sufficiently small $L>0$.
+\item[(b)] If $X$ is not a non-negative multiple of the identity, then there exist a positively oriented orthonormal frame $e$ and a shape $(\alpha,\beta,\gamma)$ such that $\Delta_{p,e}(L)>\Delta_\kappa(L)$ for all sufficiently small $L>0$.
+\end{enumerate}
+In particular, if $X\succeq0$ is not scalar (in dimension three this is exactly the lower bound $\sec\ge\kappa$ at $p$), there is a fixed frame and shape with the strict reverse inequality. At $X=0$ the coefficient of $L^6$ vanishes.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:main}(i), linearity of $C_6$ in $B$, and the expansion of $\Delta_\kappa$,
+\[
+\Delta_{p,e}(L)-\Delta_\kappa(L)=f_e(X;\alpha,\beta,\gamma)\,L^6+O(L^7),
+\]
+\[
+f_e(X;\alpha,\beta,\gamma)=-\frac{\alpha^2\beta^2\gamma^2}{24}\tr X+\frac{H}{12}\big(\alpha\beta\gamma^2X_{12}+\alpha\beta^2\gamma X_{13}+\alpha^2\beta\gamma X_{23}\big),
+\]
+where the components of $X$ are taken in the frame $e$. (a): $f_e(c\,\mathrm{id})=-c\,\alpha^2\beta^2\gamma^2/8<0$. (b): if $X=c\,\mathrm{id}$ with $c<0$, then $f_e>0$ for every frame and shape. Otherwise $X$ has two distinct eigenvalues $\lambda_+>\lambda_-$. Choose a positively oriented frame in which the eigenvectors of $\lambda_\pm$ span the $e_2e_3$-plane and $e_1$ is an eigenvector, and rotate by $\pi/4$ in that plane so that $X_{23}=(\lambda_+-\lambda_-)/2>0$ and $X_{12}=X_{13}=0$. Dividing by $\alpha^2\beta^2\gamma^2>0$,
+\[
+\frac{f_e}{\alpha^2\beta^2\gamma^2}=-\frac{\tr X}{24}+\frac{H}{12}\,\frac{X_{23}}{\beta\gamma},
+\]
+which is positive for a fixed finite $\alpha$ large enough (with $\beta,\gamma$ fixed). For that fixed shape, $(\Delta_{p,e}-\Delta_\kappa)/L^6=f_e+O(L)>0$ on an interval $0<L<L_*$. No uniformity as the ratios degenerate is needed.
+\end{proof}
+
+\begin{theorem}[Rigidity]\label{thm:rigidity}
+Let $(M,g)$ be a connected smooth Riemannian three-manifold and $\kappa\in\R$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] For each $p\in M$, positively oriented orthonormal frame $e$ at $p$ and fixed positive shape $(\alpha,\beta,\gamma)$, there is $L_0=L_0(p,e,\alpha,\beta,\gamma)>0$ such that $\Delta_{p,e}(L)\le\Delta_\kappa(L)$ whenever $0<L<L_0$.
+\item[(ii)] $(M,g)$ has constant sectional curvature $K\ge\kappa$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i)$\Rightarrow$(ii). By Proposition~\ref{prop:localcomparison}(b), at every point $B(p)=c(p)\,\mathrm{id}$ with $c(p)=\tr B(p)/3\ge\kappa$, a smooth function. The contracted Bianchi identity $\nabla^iB_{ij}=0$ gives $dc=0$ (this is Schur's lemma here), so $c$ is constant on the connected manifold $M$. By the Hodge identification, $B=c\,\mathrm{id}$ means that every sectional curvature equals $c$, and $\Ric=2c\,g$. If $c(p)=\kappa$ at one point, then $c\equiv\kappa$.
+
+(ii)$\Rightarrow$(i). If $K>\kappa$, Proposition~\ref{prop:localcomparison}(a) applies at every point. If $K=\kappa$, use a local isometry into the model and take $L$ small enough that the construction lies in corresponding strongly convex balls. The isometry preserves the squared-distance energy, the Karcher faces and their areas, so the defects agree exactly.
+\end{proof}
+
+\begin{remark}[An explicit example]
+For $\kappa=0$, the product $S^2(1/\sqrt3)\times\R$ has non-negative sectional curvature and $B$ with eigenvalues $3,0,0$. In an oriented frame in which the unit eigenvector of eigenvalue $3$ has components $(1,1,1)/\sqrt3$, one has $X=vv^{\top}$ with $v=(1,1,1)$. For equal edges $f_e=5/8$, so $\Delta>0=\Delta_0$ for small $L$.
+\end{remark}
+
+\begin{remark}[Principal frames and bounded shapes]\label{rem:principalcomparison}
+If the comparison is restricted to principal frames of $B(p)$, then $f_e=-\alpha^2\beta^2\gamma^2(\Scal(p)-6\kappa)/48$. Hence $\Scal(p)>6\kappa$ gives $\Delta_{p,e}<\Delta_\kappa$ and $\Scal(p)<6\kappa$ gives $\Delta_{p,e}>\Delta_\kappa$, for each fixed shape and all sufficiently small $L$; at $\Scal(p)=6\kappa$ the leading coefficient vanishes. In principal frames the comparison sees the scalar curvature, not the sectional curvature. If the shapes are restricted to a compact set of ratios, the set of $X$ with $f_e(X)\le0$ for all frames and admissible shapes is a closed convex cone. It contains the ray $\{c\,\mathrm{id}:c\ge0\}$, and for a compact set of strictly positive normalised shapes each $c\,\mathrm{id}$ with $c>0$ lies in its interior, so anisotropic $X$ are admitted. The intersection of these cones over an increasing exhaustion of the positive shape ratios is precisely $\{c\,\mathrm{id}:c\ge0\}$. More generally, the same cone is obtained from any family with unbounded aspect ratio $\max(\alpha,\beta,\gamma)/\min(\alpha,\beta,\gamma)$ when all oriented frames are allowed: pair the two shorter edges, whose weight satisfies $H/(\ell_{\min}\ell_{\rm mid})\ge\ell_{\max}/\ell_{\min}$.
+\end{remark}
+
+\section{Spherically symmetric slices}\label{sec:spherical}
+
+In this section $(M,h)$ is a smooth Riemannian three-manifold, and $\mathcal I\subset M$ is a spherically symmetric region on which the areal radius $R$ is a radial coordinate. On $\mathcal I$,
+\[
+h=\frac{dR^2}{1+2E(R)}+R^2\,d\Omega^2,\qquad 1+2E=|\nabla R|_h^2>0,\qquad e=\frac{E}{R^2}.
+\]
+Here $s$ is radial proper distance, $\partial_sR=\sqrt{1+2E}$, and derivatives in $R$ are taken along the radial direction. Every spherically symmetric metric has this form wherever $\partial_sR>0$. Comoving slices of Lema\^itre--Tolman--Bondi dust (with $R'>0$) and static slices are examples. We use the \emph{radial frame}: $e_1$ is the outward unit radial vector, and $e_2,e_3$ are tangential. It is a principal frame of $B$, and the shape ratio $\alpha$ belongs to the radial edge. Write $\mathsf P=\alpha^2\beta^2\gamma^2$.
+
+\begin{lemma}[Curvature of the slice]\label{lem:warped}
+In the radial frame $B=\mathrm{diag}(K_\perp,K_{\rm rad},K_{\rm rad})$, with
+\[
+K_\perp=-2e,\qquad K_{\rm rad}=-\frac{\partial_RE}{R},\qquad \Delta K:=K_\perp-K_{\rm rad}=R\,\partial_Re,\qquad \Scal=-\frac{4}{R^2}\,\partial_R(RE).
+\]
+\end{lemma}
+
+\begin{proof}
+For $h=ds^2+R(s)^2d\Omega^2$ the sectional curvatures of the tangential and radial planes are $(1-R_s^2)/R^2$ and $-R_{ss}/R$, with $R_s^2=1+2E$ and $R_{ss}=\partial_RE$. The plane $e_2\wedge e_3$ corresponds to $e_1$ under the Hodge star.
+\end{proof}
+
+\begin{proposition}[Radial frame]\label{prop:radial}
+On $\mathcal I$, in the radial frame,
+\[
+C_6=-\frac{\mathsf P}{48}\,\Scal,\qquad
+C_7=\frac{\alpha\beta^2\gamma^2\sqrt{1+2E}}{60\,R}\Big[\alpha^2\,\mathcal A+2(\beta^2+\gamma^2)\,\Delta K\Big],\qquad \mathcal A:=\frac{1}{R^2}\,\partial_R\big(R^3\Delta K\big).
+\]
+Moreover $\mathcal A=12R\,\partial_R c$, where $c=C_6/\mathsf P=-\Scal/48$.
+\end{proposition}
+
+\begin{proof}
+$C_6$ is Corollary~\ref{cor:principal}. Set $k=\sqrt{1+2E}/R$, so that $\nabla_vn=k(v-\langle v,n\rangle n)$ for $n=e_1$. Differentiating $B=K_{\rm rad}h+\Delta K\,n^\flat\otimes n^\flat$ gives $P_{111}=\partial_sK_\perp$, $P_{122}=P_{133}=\partial_sK_{\rm rad}$ and $P_{212}=P_{313}=k\Delta K$, together with symmetry in the last two indices; all other components vanish. The contracted Bianchi identity gives $\partial_sK_\perp=-2k\Delta K$. Substitution into Theorem~\ref{thm:main}(ii), using $\partial_sK_{\rm rad}=-2k\Delta K-\partial_s\Delta K$, gives the stated expression. The last identity follows from Lemma~\ref{lem:warped}. Both computations were also checked in exact algebra in a general radial gauge.
+\end{proof}
+
+For the static slice of Schwarzschild, $E=-M/R$ gives $\Delta K=3M/R^3$ and $\mathcal A=0$, which recovers the formula in the Remark on spatial slices.
+
+\subsection*{Averages and a Gauss law}
+Call $\mathcal I$ a \emph{centred domain} if it contains the punctured ball $0<R<R_*$ and $RE\to0$ as $R\to0$. For a function $f$ of $R$ on a centred domain we use the areal average
+\[
+\langle f\rangle_q(R)=\frac{3}{R^3}\int_0^R f(\tilde R)\,\tilde R^2\,d\tilde R .
+\]
+The areal measure is $dV_q=\sqrt{1+2E}\,dV_h$, with the common angular factor suppressed. This is the $q$-average of Sussman \cite{SussmanI}. Throughout, the shape ratios are the same at every radius. The pointwise identities below hold on any regular radial interval; averages from the centre require a centred domain.
+
+\begin{proposition}[Gauss law for $C_6$]\label{prop:gauss}
+In the radial frame, for $R_a<R_b$ in $\mathcal I$,
+\[
+\int_{R_a}^{R_b}C_6\,R^2\,dR=\frac{\mathsf P}{12}\Big[R\,E\Big]_{R_a}^{R_b}.
+\]
+On a centred domain this gives
+\[
+\langle C_6\rangle_q=\frac{\mathsf P}{4}\,e=-\frac{\mathsf P}{8}K_\perp,\qquad
+C_6-\langle C_6\rangle_q=\frac{\mathsf P}{12}\,\Delta K,\qquad
+\Delta K=\tfrac14\big(\langle\Scal\rangle_q-\Scal\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Integrate $\Scal\,R^2=-4\,\partial_R(RE)$ from Lemma~\ref{lem:warped}. Then use $\Scal=2K_\perp+4K_{\rm rad}$.
+\end{proof}
+
+The integrated scalar curvature $\int\Scal\,R^2dR=-4RE$ and the relation $\langle\Scal\rangle_q=6K_\perp$ are, in other notation, part of the $q$-average formalism \cite[eqs.~(4), (14c)]{SussmanI}. The quantity $-RE=\tfrac R2(1-|\nabla R|_h^2)$ is the Riemannian Hawking mass of the sphere, computed with mean curvature $2|\nabla R|_h/R$; on a time-symmetric slice it coincides with the spacetime mass of \cite{Hayward}. Proposition~\ref{prop:gauss} applies these spherical curvature identities to the coefficient $C_6$.
+
+\begin{corollary}[Zero shell]\label{cor:zeroshell}
+Let $\mathcal I$ be a centred domain on which $\Scal$ is continuous, with $RE\to0$ at both ends: as $R\to0$, and at an outer boundary $R_h$ or as $R\to\infty$. Then either $\Scal\equiv0$ on $\mathcal I$, or $\Scal$ takes both signs. In the second case, in the radial frame and for every shape, $C_6$ vanishes on at least one sphere inside $\mathcal I$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:gauss} the integral of $\Scal\,R^2$ over $\mathcal I$ vanishes. Since the weight is positive, a continuous $\Scal$ that is not identically zero must change sign, and the intermediate value theorem gives a zero.
+\end{proof}
+
+\begin{proposition}[Sign of $C_7$ for all shapes]\label{prop:signC7}
+At a point of $\mathcal I$, in the radial frame:
+\begin{enumerate}
+\item[(a)] $C_7\le0$ for all shapes if and only if $\Delta K\le0$ and $\mathcal A\le0$. $C_7<0$ for all shapes if, in addition, $\Delta K$ and $\mathcal A$ are not both zero. The same holds with all signs reversed.
+\item[(b)] If $\Delta K$ and $\mathcal A$ have opposite signs, the sign of $C_7$ depends on the shape. It changes at $\alpha^2/(\beta^2+\gamma^2)=-2\Delta K/\mathcal A$. For equal edges the sign is that of $\mathcal A+4\Delta K$.
+\item[(c)] On a centred domain, $C_7\le0$ for all shapes if and only if $\partial_R\Scal\ge0$ and $\Scal\ge\langle\Scal\rangle_q$ at the point. In particular, if $\Scal$ is non-decreasing on $(0,R]$, then $C_7\le0$ for all shapes on the sphere of radius $R$. If $\Scal$ is non-increasing on $(0,R]$, then $C_7\ge0$ there.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) and (b): divide the bracket of Proposition~\ref{prop:radial} by $\beta^2+\gamma^2$. It becomes $\mathcal A\,t+2\Delta K$ with $t=\alpha^2/(\beta^2+\gamma^2)$ ranging over $(0,\infty)$. Take $t\to0$ and $t\to\infty$. (c): by Propositions~\ref{prop:radial} and~\ref{prop:gauss}, $\mathcal A=-\tfrac R4\partial_R\Scal$ and $\Delta K=\tfrac14(\langle\Scal\rangle_q-\Scal)$. A non-decreasing function lies above its average, because the weight $\tilde R^2$ is positive, and monotonicity also gives the corresponding sign of $\partial_R\Scal$ at the shell.
+\end{proof}
+
+\subsection*{The centre}
+
+\begin{lemma}[Isotropic points]\label{lem:isotropic}
+If the metric is $C^3$ near $p$ and its isotropy action on $T_pM$ contains $SO(3)$, then $\nabla B(p)=0$. Under the regularity assumptions of Theorem~\ref{thm:main}, it follows that $C_7(p)=0$ for every frame and shape.
+\end{lemma}
+
+\begin{proof}
+$\nabla B(p)$ is an $SO(3)$-invariant tensor of rank three. Up to a factor, the only such tensor is $\varepsilon$, which is incompatible with the symmetry of $(\nabla_mB)_{ij}$ in $ij$.
+\end{proof}
+
+The same conclusion holds on locally symmetric spaces, where $\nabla\Rm=0$ and Corollary~\ref{cor:C7}(a) applies. When $p$ also admits a local isometric geodesic symmetry (differential $-\mathrm{id}$), as at the centre of an $O(3)$-symmetric slice or on a locally symmetric space, the symmetry maps the tetrahedron with edges $L a_ie_i$ onto the one with edges $-La_ie_i$ and, by local uniqueness, carries the Karcher faces; the defect is then even in the signed scale $L$. For small geodesic balls, integration over the symmetric normal-coordinate ball removes the odd terms of the volume density, so $r^{-n}\operatorname{Vol}(B_p(r))$ has only even Taylor powers \cite[\S3]{GrayVanhecke}. We do not use this parity beyond order seven.
+
+\begin{proposition}[Regular and cusped centres]\label{prop:centre}
+Use the areal chart $x\in\R^3$, $|x|=R$, in which $h_{ij}=\delta_{ij}-2e(|x|)\,x_ix_j/(1+2|x|^2e(|x|))$. Assume that $e$ is smooth for $R>0$ and has a one-sided $C^4$ extension to $R=0$, with Taylor coefficients $e_0,e_1,e_2,e_3$. Then $h$ extends smoothly to the centre if and only if $e$ is a smooth even function of $R$. In the radial frame, as $R\to0^+$,
+\begin{align*}
+C_6&=\tfrac{\mathsf P}{12}\big(3e_0+4e_1R+5e_2R^2\big)+O(R^3),\\
+C_7&=\tfrac{\alpha\beta^2\gamma^2}{30}\Big[(2\alpha^2+\beta^2+\gamma^2)\,e_1+(5\alpha^2+2\beta^2+2\gamma^2)\,e_2R\Big]+O(R^2),
+\end{align*}
+and, for equal edges, $C_8=e_1/(45R)+O(1)$. In the same equal-edge case, if $e_1=0$, then $C_8=-5e_0^2/16+e_2/12+O(R)$. In particular:
+\begin{enumerate}
+\item[(a)] At a regular centre, $C_7=O(R)$ and $C_8$ has a finite limit, as required by Lemma~\ref{lem:isotropic}.
+\item[(b)] If $e_1\ne0$, the slice is $C^2$ but not $C^3$ at the centre. The limit of $C_7$ is non-zero and depends on which edge is radial. $C_8$ grows like $1/R$, so for equal edges $|C_8L^4|/|C_7L^3|\sim L/(6R)$. The expansion at fixed $R$ separates the two orders only for $L\ll R$. A uniform remainder estimate as $R,L\to0$ jointly is not claimed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For smoothness: a smooth even function of $R$ is a smooth function of $|x|^2$. Conversely, the smooth even restriction of $h_{11}-1$ to the $x_1$-axis vanishes to at least second order; dividing it by $x_1^2$ gives a smooth even function $F$, and $e=-F/[2(1+R^2F)]$. The expansions follow from Proposition~\ref{prop:radial} and Theorem~\ref{thm:main}(iii) by exact series expansion in $R$; for $C_6$ and $C_7$ they were also checked by an independent first-jet computation. When $e_1\ne0$ the first non-smooth term of the metric is proportional to $x_ix_j|x|$, which is homogeneous of degree three.
+\end{proof}
+
+
+\section{Application: dust slices}\label{sec:dust}
+
+\subsection*{Setting}
+Consider a Lema\^itre--Tolman--Bondi spacetime with $\Lambda=0$ and $G=c=1$,
+\[
+ds^2=-dt^2+\frac{R'^2}{1+2E(r)}\,dr^2+R^2\,d\Omega^2,\qquad \dot R^2=2E+\frac{2M(r)}{R},\qquad 4\pi\rho=\frac{M'}{R^2R'} .
+\]
+Work on a comoving slice $t=\mathrm{const}$ with $R'>0$, so there is no shell crossing, and with no central mass, $M\to0$ at the centre. The slice is of the form of Section~\ref{sec:spherical}. Write
+\[
+H_T=\frac{\dot R}{R},\qquad H_L=\frac{\dot R'}{R'},\qquad \Sigma=\frac{H_L-H_T}{3},\qquad \rho_q=\langle\rho\rangle_q=\frac{3M}{4\pi R^3}.
+\]
+The coefficients refer to this foliation. Pointwise identities use a smooth radial interval with $R'>0$ and $1+2E>0$. For statements involving averages or integrals from the centre, assume a centred domain in the sense of Section~\ref{sec:spherical}, and $M\to0$ at its inner end.
+
+\begin{proposition}[Dust dictionary]\label{prop:dust}
+On such a slice, in the radial frame:
+\begin{enumerate}
+\item[(a)] $e=\tfrac12H_T^2-\tfrac{4\pi}{3}\rho_q$ and
+\[
+\Delta K=R\,\partial_Re=4\pi(\rho_q-\rho)+3H_T\Sigma,\qquad 3H_T\Sigma=\tfrac R2\,\partial_R(H_T^2).
+\]
+\item[(b)] $\Scal=16\pi\rho-2H_T(H_T+2H_L)$. Hence $C_6=0$ exactly where $8\pi\rho=H_T(H_T+2H_L)$.
+\item[(c)] $\displaystyle\int_0^RC_6\,\tilde R^2\,d\tilde R=\frac{\mathsf P}{12}\Big(\frac{R\dot R^2}{2}-M\Big)$, and the $q$-average of $C_6$ has the sign of $E$.
+\item[(d)] If $\rho$ is continuous and non-decreasing from the centre to the shell and $\partial_R(H_T^2)\le0$ at the shell, then $\Delta K\le0$. Equality holds if and only if $\rho$ is constant on the domain and $\partial_R(H_T^2)=0$ at the shell.
+\item[(e)] At a centre with one-sided slopes in the areal radius, $e_1=h_0h_1-\pi\rho_1$, where $h_0$ is the central value of $H_T$ and $h_1,\rho_1$ are the one-sided slopes of $H_T$ and $\rho$. Under the assumptions of Proposition~\ref{prop:centre}, the limit of $C_7$ there detects this combination of slopes. It vanishes for smooth profiles, and it can also vanish when non-zero slopes compensate.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The energy equation gives $E=\tfrac12R^2H_T^2-M/R$. Then use $R\,\partial_RH_T=H_L-H_T$ and $R\,\partial_R\rho_q=3(\rho-\rho_q)$. (b) This is the Hamiltonian constraint with principal extrinsic curvatures $(H_L,H_T,H_T)$. (c) Combine $RE=R\dot R^2/2-M$ with Proposition~\ref{prop:gauss}. (d) The weight $\tilde R^2$ is positive, so $\rho_q\le\rho$, with equality only for constant $\rho$; then both terms in (a) are non-positive. (e) If $\rho=\rho_0+\rho_1R+o(R)$, the areal integral gives $\rho_q=\rho_0+\tfrac34\rho_1R+o(R)$; expanding $e=\tfrac12H_T^2-\tfrac{4\pi}{3}\rho_q$ gives $e_1=h_0h_1-\pi\rho_1$.
+\end{proof}
+
+The identities in (a) and (b) are, in other notation, part of the $q$-average formalism \cite[eqs.~(10), (14)--(15), (21)]{SussmanI}. On a slice of uniform expansion $H_T=H_L=H$, (b) reduces to $\Scal=16\pi(\rho-\rho_c)$ with $\rho_c=3H^2/(8\pi)$, as in \cite[eqs.~(3.3)--(3.4)]{BTT}. With $\mathcal E_{ab}=C_{acbd}u^cu^d$ for the comoving unit vector $u$, the radial eigenvalue is $\mathcal E_{11}=-\tfrac{8\pi}{3}(\rho_q-\rho)$ \cite[eqs.~(5)--(6), (37)]{SussmanI}. Thus $\Delta K=-\tfrac32\mathcal E_{11}+3H_T\Sigma$, and the kinematic term drops out when $H_T\Sigma=0$.
+
+\begin{corollary}[Voids and compensated holes]\label{cor:voids}
+On a centred regular comoving domain with monotone areal radius, in the radial frame, $C_6$ vanishes on at least one sphere in each of the following cases, provided $E$ is not identically zero:
+\begin{enumerate}
+\item[(a)] an asymptotically flat void with $RE\to0$ as $R\to\infty$;
+\item[(b)] a compensated hole matched to an Einstein--de Sitter exterior across a comoving sphere $r_h$.
+\end{enumerate}
+In case (b), the Darmois conditions give continuity of $R$, $\rho_q$ and the $q$-curvature, hence of $M$ and $E$ \cite[\S3.2, eqs.~(16a)--(16b)]{SussmanII}; since $E=0$ in the exterior, $E(r_h)=0$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:zeroshell}.
+\end{proof}
+
+\subsection*{Examples}
+We evaluate the coefficients for three profiles from the literature. All values refer to the radial frame and to the comoving slices named. They are asymptotic coefficients at a fixed shell, not estimates at finite $L$.
+
+\emph{A tanh void} (Garc\'ia-Bellido--Haugb\o lle, free model \cite{GBH}). On today's slice with $R=r$ we take $M=\tfrac12H_0^2\Omega_Mr^3$ and $E=\tfrac12H_0^2(1-\Omega_M)r^2$, with the profiles and best-fit parameters of the free model. Then:
+\begin{itemize}
+\item $C_6>0$ inside the sphere $R=4.741$~Gpc and $C_6<0$ outside. Existence of the zero follows from Corollary~\ref{cor:voids}(a); uniqueness follows from the monotonicity of $-R\,\partial_Re/e$ for this profile.
+\item $\Delta K<0$ for all $R>0$. Along the sampled range, $60$--$73\%$ of it comes from the density contrast and $27$--$40\%$ from $3H_T\Sigma$.
+\item $\mathcal A$ changes sign once, at $R_*=6.166$~Gpc. Hence $C_7<0$ for every shape for $R\le R_*$, and beyond $R_*$ the sign depends on the shape. Since $\mathcal A=-\tfrac R4\partial_R\Scal$ (Proposition~\ref{prop:radial}), $\Scal$ increases up to $R_*$ and decreases beyond.
+\item The tanh profile has a central cusp, $e_1=-2.486\times10^{-3}$~Gpc$^{-3}$. For equal edges $C_7\to-3.315\times10^{-4}$~Gpc$^{-3}$ and $R\,C_8\to e_1/45$ as $R\to0^+$.
+\item For equal edges $L=0.1$~Gpc at $R=1$~Gpc, the relative defect $\Delta/D^2=\tfrac43\big[C_6L^2+C_7L^3+(C_8+\tfrac43C_6^2)L^4\big]+O(L^5)$ has terms $4.06\times10^{-5}$, $-6.29\times10^{-7}$ and $-1.66\times10^{-8}$.
+\end{itemize}
+
+\emph{A Gaussian void} (Clifton--Ferreira--Land, profile (a) \cite{CFL}). On the initial slice $R=r$ with $2E=-k(r)r^2$ and $k=k_0\exp(-4\ln2\,r^2/r_0^2)$, $k_0<0$:
+\begin{itemize}
+\item The centre is regular, so $C_7=O(R)$ there.
+\item $\Scal=-4e\,(3-8\ln2\,R^2/r_0^2)$ vanishes at $R=r_0\sqrt{3/(8\ln2)}\approx0.7355\,r_0$.
+\item $\mathcal A=0$ at $R=r_0\sqrt{5/(8\ln2)}\approx0.9496\,r_0$, beyond which the sign of $C_7$ depends on the shape.
+\end{itemize}
+Both radii are independent of the amplitude $k_0$.
+
+\emph{A swiss-cheese hole} (Marra--Kolb--Matarrese--Riotto \cite{MKMR}). This is a compensated Gaussian shell in an Einstein--de Sitter cheese, specified on the slice $\bar t=-0.8$ with uniform expansion and evolved to $t=0$ (units of \cite{MKMR}). The numbers below use the printed amplitude $50.59$; exact compensation requires $50.5797$, which shifts the radii slightly.
+\begin{itemize}
+\item On the initial slice $C_6=(25-\rho_{\rm MKM})/18$ for equal edges. Its inner zero is the shell $\rho=\rho_c$ at $r=0.032013$, and $\mathcal A=0$ exactly at the density peak $r_M=0.037$.
+\item On the evolved slices $t=-0.4$ and $t=0$, the inner zero of $C_6$ moves to $r=0.031780$ and $0.031596$, and $\mathcal A=0$ to $r=0.036754$ and $0.036610$.
+\item The share $|3H_T\Sigma|/(|4\pi(\rho_q-\rho)|+|3H_T\Sigma|)$ reaches $46\%$ and $57\%$.
+\item The Gauss law of Proposition~\ref{prop:dust}(c) was checked cumulatively, comparing the kinematic and geometric evaluations. The maximum absolute cumulative discrepancy, divided by the maximum absolute geometric reference value on the shared grid, is about $4\times10^{-9}$; this is a consistency check within the same solution.
+\item Two features of the published profile should be noted. The printed amplitude makes $E(r_h)=-2\times10^{-6}$ instead of $0$. The truncated Gaussian also leaves a density jump of about $0.36\%$ at $r_h$, which persists ($0.38\%$) after exact compensation and creates a thin boundary layer with an outer zero of $C_6$. This outer zero is a feature of the prescribed profile, not a general consequence of the matching. The shifted Gaussian also has $e_1\simeq-2.5\times10^{-13}$ in the initial areal chart, so the coefficients are evaluated on the punctured domain.
+\item Near the compressed shell today, converting the initial coordinate width by $R'/\sqrt{1+2E}$ gives a local length estimate of about $1.4$~Mpc. This estimate does not bound the asymptotic remainder.
+\end{itemize}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Local construction}
+\begin{lemma}\label{lem:construction}
+Let $y=x/L$ be rescaled normal coordinates centred at $p$, and $v_i=L^{-1}\exp_p^{-1}(q_i)$ the rescaled vertices. The energy $\mathcal E_L(y,\lambda)=L^{-2}\cdot\frac12\sum\lambda_i d_g(Ly,Lv_i)^2$ extends smoothly to $L=0$, where it equals $\frac12\sum\lambda_i|y-v_i|^2$. There is $L_0>0$ and a smooth map $Y(\lambda,L)$, defined on a neighbourhood of $\Delta^2\times[0,L_0)$, such that, for $\lambda\in\Delta^2$ and $0<L<L_0$, $F=LY$ is the unique non-degenerate minimiser in $U$. At $L=0$, $Y$ is the affine map $\sum\lambda_iv_i$, of rank two. On each edge of $\Delta^2$, $F$ parametrises the geodesic between the two vertices.
+\end{lemma}
+\begin{proof}
+In normal coordinates $d_g(Ly,Lv)^2$ vanishes to second order in $L$, so the quotient by $L^2$ extends smoothly to $L=0$ by Taylor's theorem with integral remainder. At $L=0$ the $y$-Hessian is the identity, for weights on the affine hyperplane $\sum_i\lambda_i=1$ (this extension includes the boundary of $\Delta^2$). Apply the implicit function theorem near the compact graph $y=\sum_i\lambda_iv_i$ over the closed simplex. The local solutions agree on overlaps by uniqueness near this graph, which gives a common $L_0$. The corresponding critical point lies in $U$ for $L$ small. For non-negative weights the original energy is strictly geodesically convex on $U$ (by the choice of $U$, by continuity from the diagonal), so this critical point is its unique non-degenerate minimiser. Rank two persists uniformly for small $L$. On an edge of $\Delta^2$, the constant-speed geodesic at the barycentric parameter satisfies the stationarity condition and hence equals the minimiser.
+\end{proof}
+
+\subsection{Metric and distance}
+\begin{lemma}[Normal-coordinate jet]\label{lem:jet}
+Put $Q_j(x)_{ik}=(\nabla_x^j\Rm)(e_i,x,e_k,x)$. In normal coordinates
+\[
+g_x=\delta+h_2+h_3+h_4+O(|x|^5),\qquad h_2=-\tfrac13Q_0,\quad h_3=-\tfrac16Q_1,\quad h_4=\tfrac{2}{45}Q_0^2-\tfrac1{20}Q_2 .
+\]
+\end{lemma}
+\begin{proof}
+Along $t\mapsto\exp_p(tx)$, in a parallel frame, $d\exp_p$ is $J(1)$, where $J''=-Q(t)J$, $J(0)=0$, $J'(0)=I$, and $Q(t)=Q_0+tQ_1+\tfrac{t^2}2Q_2+O(|x|^5)$. Two integrations give $J(t)=tI-\tfrac{t^3}6Q_0-\tfrac{t^4}{12}Q_1+t^5(\tfrac1{120}Q_0^2-\tfrac1{40}Q_2)+\dots$, and $g=J(1)^{\top}J(1)$; the quadratic coefficient of $h_4$ is $2\cdot\frac1{120}+\frac1{36}=\frac2{45}$. Compare \cite{Brewin} and \cite[Cor.~3.2]{Gavrilov15}.
+\end{proof}
+
+\begin{lemma}[Squared distance]\label{lem:distance}
+For $x,v$ of size $O(L)$,
+\[
+d_g(x,v)^2=|x-v|^2+E_4+E_5+E_6+O(L^7),
+\]
+\[
+E_4=-\tfrac13\Rm(x,v,x,v),\qquad E_5=-\tfrac1{12}(\nabla_{x+v}\Rm)(x,v,x,v),
+\]
+and
+\[
+E_6(x,v)=\int_0^1\Big[h_4(x+td)(d,d)-|\eta_3'(t)|^2\Big]dt,\qquad d=v-x .
+\]
+Here $\eta_3$ solves $\eta_3''=-\Gamma_1(x+td)[d,d]$ with $\eta_3(0)=\eta_3(1)=0$, and $\Gamma_1$ is the homogeneous degree-one term in the Christoffel symbols of $g$, obtained by differentiating $h_2$ and raising the first index with $\delta$.
+\end{lemma}
+\begin{proof}
+The squared distance is the energy of the connecting geodesic, which depends smoothly on the endpoints by the local inverse of the endpoint exponential map. Its first correction to the affine segment solves the stated Euclidean Dirichlet problem. The fourth- and fifth-degree energy terms are the straight-segment integrals of $h_2$ and $h_3$; in these integrals $d\wedge(x+td)=d\wedge x$ is constant and the mean of $x+td$ is $(x+v)/2$. At degree six, the first variation of the $h_2$ term evaluated on $\eta_3$ equals $-2\int_0^1|\eta_3'|^2dt$, by the Dirichlet equation and integration by parts. Adding the Euclidean quadratic term $\int_0^1|\eta_3'|^2dt$ gives the stated correction; compare \cite[App.~A]{Hormander}.
+\end{proof}
+
+\subsection{The Karcher map}
+\begin{lemma}\label{lem:karcher}
+Let $x_i$ be the normal coordinates of the vertices of a face and $z=\sum\lambda_ix_i$, $F(\lambda)=z+\delta_3+\delta_4+\delta_5+O(L^6)$, where
+\begin{align*}
+\delta_3&=\tfrac16\sum_i\lambda_i\,\nabla_x\big[\Rm(x,x_i,x,x_i)\big]_{x=z},\\
+\delta_4&=\tfrac1{24}\sum_i\lambda_i\,\nabla_x\big[(\nabla_{x+x_i}\Rm)(x,x_i,x,x_i)\big]_{x=z},\\
+\delta_5&=-\tfrac12\sum_i\lambda_i\Big[\operatorname{Hess}_xE_4(z,x_i)\,\delta_3+\nabla_xE_6(z,x_i)\Big].
+\end{align*}
+Here $\nabla_x$ is the Euclidean gradient in normal coordinates, with the curvature jet at $p$ held fixed.
+\end{lemma}
+\begin{proof}
+The squared-distance expansion is the smooth Taylor expansion in the two endpoints at $(0,0)$, so after taking the $x$-gradient the remainder is $O(L^6)$. Insert Lemma~\ref{lem:distance} into $\nabla_x\frac12\sum\lambda_id^2=0$ and solve order by order; substituting $\delta_3$ into $\nabla_xE_4$ produces the Hessian term at order five. The formula for $\delta_4$ agrees with \cite[Thm.~5, eq.~(12)]{Pennec}.
+\end{proof}
+
+\subsection{Areas and the defect}
+By Lemma~\ref{lem:construction}, each face area has a smooth rescaled density, hence
+\[
+A_f(L)=L^2\big(a_{2,f}+a_{4,f}L^2+a_{5,f}L^3+a_{6,f}L^4+O(L^5)\big).
+\]
+The cubic term vanishes: $F/L=F_0+O(L^2)$ in $C^1(\Delta^2)$ and $g(F)=I+O(L^2)$, so $L^{-2}F^*g$ has no term linear in $L$. With $\varepsilon_D=+1$ and $\varepsilon_{A_i}=-1$:
+\begin{itemize}
+\item $\sum_f\varepsilon_fa_{2,f}^2=0$, which is the Euclidean de Gua theorem;
+\item there is no $L^5$ term;
+\item $C_6=2\sum_f\varepsilon_fa_{2,f}a_{4,f}$, $C_7=2\sum_f\varepsilon_fa_{2,f}a_{5,f}$ and $C_8=\sum_f\varepsilon_f\big(a_{4,f}^2+2a_{2,f}a_{6,f}\big)$.
+\end{itemize}
+Since $A_f^2/L^4$ is a smooth function of $L$ on $[0,L_0)$ (Lemma~\ref{lem:construction}), Taylor's theorem to order four gives a remainder $O(L^5)$. Multiplying by $L^4$ gives $\Delta(L)-\sum_{j=6}^8C_jL^j=O(L^9)$. The implied constant depends on the geometry, the point, the frame and the ratios.
+
+Each $a_{k,f}$ is obtained from the Gram matrix of $F^*g$, expanded with Lemmas~\ref{lem:jet}--\ref{lem:karcher}. For instance,
+\[
+A_f^2=(A_f^0)^2\big[1+\big\langle\tr(G_0^{-1}\delta G)\big\rangle\big]+O(L^7),\qquad \delta G_{ij}=u_i\!\cdot\!\partial_j\delta_3+u_j\!\cdot\!\partial_i\delta_3-\tfrac13\Rm(u_i,z,u_j,z),
+\]
+where $u_i=\partial_iz$ are the flat edge vectors of the face (of order $L$), $G_0$ is their Gram matrix and $\langle f\rangle=2\int_{\Delta^2}f\,ds\,dt$ is the normalised average. Integrating the resulting polynomial with the unnormalised moments $\int_{\Delta^2}s^it^j\,ds\,dt=i!\,j!/(i+j+2)!$ and summing over faces gives (i). For $C_8$, write $J_m=D_{s,t}\delta_m$, $U=D_{s,t}z$ and $X_j=G_0^{-1}\delta G_j$ for the homogeneous parts of degree $j$ of the Gram matrix. The relative contribution of degree four to the area density is $\tfrac12\tr X_6+\tfrac18(\tr X_4)^2-\tfrac14\tr(X_4^2)$, where $\delta G_6$ contains $U^{\top}(h_4+(Dh_2)\delta_3)U$, the two mixed terms in $J_3,h_2,U$, the term $J_3^{\top}J_3$ and the two terms in $U,J_5$.
+
+For (ii) and (iii) the same procedure is carried out in exact computer algebra with a symbolic jet: $B$ (six components), $\nabla B$ (18) and the symmetrised $\nabla^2B$ (36). The resulting weights are exact rational functions of $(\alpha,\beta,\gamma)$. We compared the contribution of the fifth-degree Karcher displacement with a boundary-flux calculation based on the fixed-endpoint geodesic equation. The comparison agrees in the quadratic-curvature and second-derivative sectors for arbitrary shape ratios. We integrated the face polynomials by exact simplex moments and compared with earlier symbolic integrations in the overlapping cases. We reconstructed the normal-coordinate metric from the exponential map for Schwarzschild. For the comoving Lema\^itre--Tolman--Bondi slice and an off-equator Kerr--Newman--de Sitter sample, we extracted intrinsic curvature jets independently and checked the resulting coefficients (equal edges for $C_8$ in the first case; one point and ratios $1:2:3$ in the second). The reduction of (ii) to the invariant form uses only $\nabla^iB_{ij}=0$. The equal-edge form of (iii) uses only the exact double contraction.
+
+\subsection{Proof of the invariant form of \texorpdfstring{$C_7$}{C7}}
+The functional $T\mapsto C_7$ is linear on the $15$-dimensional Bianchi space $V=V_3\oplus V_2\oplus V_1$. Its projections onto the $SO(3)$-isotypic components, which are computed with the Casimir operator, are represented by $W$, $Y$ and $w$ as in Theorem~\ref{thm:main}(ii). The identity was checked exactly against the direct computation. \qed
+
+\subsection{Proof of the corollaries}
+Corollary~\ref{cor:principal}: substitute $B=\mathrm{diag}$ in (i). For the second identity use $K_f=n_f^{\top}Bn_f$ with the flat unit normals, so that $4L^{-4}(D^0)^2K_D=N^{\top}BN$ and $4L^{-4}(A_i^0)^2K_i=N_i^2B_{ii}$; their difference gives the mixed terms in (i).
+
+Corollary~\ref{cor:C6}(a): dividing (i) by $\alpha\beta\gamma$ gives the polynomial $-\alpha\beta\gamma\tr B/24+H(\gamma B_{12}+\beta B_{13}+\alpha B_{23})/12$, which must vanish identically. The coefficients of $\alpha^3,\beta^3,\gamma^3$ force $B_{23}=B_{13}=B_{12}=0$, and the coefficient of $\alpha\beta\gamma$ forces $\tr B=0$.
+
+Corollary~\ref{cor:C6}(b): by (a), $B$ is trace-free and diagonal in every positively oriented orthonormal frame. Rotating by $\pi/4$ in a principal plane produces the off-diagonal entry $\pm\frac12(B_{ii}-B_{jj})$, so all eigenvalues are equal and hence zero.
+
+Corollary~\ref{cor:C7}(a): for each shape $s$ let $\ell_s\in V^*$ denote the coefficient functional. Then \[\textstyle\bigcap_{s,\,R\in SO(3)}\ker(\ell_s\circ R)\]is an invariant subspace of the multiplicity-free representation $V=V_3\oplus V_2\oplus V_1$, hence a sum of some $V_l$. The equal-edge functional is non-zero on $V_3$ and $V_1$, since $W_{123}\neq0$ and $w\neq0$; the shape $(1,2,1)$ gives $Y\neq0$ and detects $V_2$. Thus the invariant subspace contains none of the three summands and is $\{0\}$.
+
+Corollary~\ref{cor:C7}(b): after eliminating the three contracted Bianchi equations, the coefficient matrix in the shape monomials has rank $12$ (exact computation). Each of the three independent tensors in the statement lies in its kernel, so they span it.
+
+Corollary~\ref{cor:C7}(c): this follows from $Y\propto d$. \qed
+
+\section{Related work and scope}
+\begin{itemize}
+\item The face construction is that of Riemannian simplices \cite{DVW}, with distortion estimates in \cite{vonDeylen,vDGW}. The normal-coordinate expansions are standard \cite{Brewin,Gavrilov15,Gray}. The expansion of the barycentre is in \cite{Pennec}, and the area correction of a single geodesic triangle in \cite{Hormander}.
+\item In constant curvature an exact non-Euclidean de Gua relation is recorded by McConnell \cite{Blue}; its hyperbolic case is used in \cite{AS23}, and the trirectangular hyperbolic and spherical tetrahedra are studied in \cite{AS23} and \cite{AB25}, respectively. For geodesic triangles on surfaces, the expansion of sides, angles and area in the curvature goes back to Gauss; see \cite{Hormander} for a modern account.
+\item The present paper derives the local defect coefficients through order eight for Karcher faces in variable curvature. Among the works we consulted we found no previous statement of these coefficients; this search is not exhaustive.
+\item In spherical symmetry, the averaged identities behind Proposition~\ref{prop:gauss} belong to the $q$-average formalism of Sussman \cite{SussmanI} and to the quasi-local mass of Misner--Sharp and Hawking \cite{Hayward}. We use these spherical curvature identities to express the de Gua coefficients. The scalar curvature of uniform-expansion slices in swiss-cheese holes is discussed in \cite{BTT}.
+\item The Lorentzian, $n$-dimensional and large-scale versions are not treated here.
+\end{itemize}
+
+\section*{Data availability}
+The code and data are in the repository \texttt{De-Gua-defect}, to be archived on Zenodo \codedoi. The exact coefficient tables are in \nolinkurl{verification/data/coefficient_tables.json} and \nolinkurl{verification/data/formulas.json}. The jets are $B$, $P_{mij}=(\nabla_mB)_{ij}$ and $K_{mn|ij}=(\nabla_{(m}\nabla_{n)}B)_{ij}$ in the edge frame, with ordered indices counted once. All checks are run from the repository root by a single command,
+\begin{center}
+\texttt{python3 verification/run\_verification.py -{}-profile quick|full|release},
+\end{center}
+which writes a JSON record of every check. The \texttt{quick} profile reads the shipped tables; the \texttt{full} profile first regenerates them and compares them with the shipped ones. The file \nolinkurl{verification/RESULT_MAP.md} maps each labelled statement of this paper to its scripts, to the kind of evidence (exact identity or high-precision numerical diagnostic) and to the independent recomputations. The computations used Wolfram Language 13.3 and Python with SymPy, mpmath, NumPy and SciPy (versions in \nolinkurl{verification/requirements.txt}).
+
+\begin{thebibliography}{99}
+\bibitem{Blue} B.~McConnell (``Blue, the Hedronometer''), \emph{The laws of cosines for non-Euclidean tetrahedra}, preprint (2005/2006, revised 2022), \href{https://daylateanddollarshort.com/mathdocs/The-Laws-of-Cosines-for-Non-Euclidean-Tetrahedra.pdf}{PDF on the author's website}; see also \href{https://mathoverflow.net/questions/32377}{MathOverflow question 32377} (2010). Cited as McConnell in \cite{AS23}.
+\bibitem{Brewin} L.~Brewin, Riemann normal coordinate expansions using Cadabra, \emph{Class.\ Quantum Grav.} \textbf{26} (2009), no.~17, 175017, doi:10.1088/0264-9381/26/17/175017.
+\bibitem{DVW} R.~Dyer, G.~Vegter, M.~Wintraecken, Riemannian simplices and triangulations, \emph{Geom.\ Dedicata} \textbf{179} (2015) 91--138.
+\bibitem{Gavrilov15} A.~V.~Gavrilov, The differential of the exponential map for reductive homogeneous spaces, \emph{J.\ Lie Theory} \textbf{25} (2015), no.~2, 363--376.
+\bibitem{Gray} A.~Gray, \emph{Tubes}, 2nd ed., Birkh\"auser, Basel (2004).
+\bibitem{Hormander} L.~H\"ormander, The cosine theorem on a surface and the notion of curvature, in \emph{Unpublished Manuscripts}, Springer (2018) 118--132, doi:10.1007/978-3-319-69850-2\_17.
+\bibitem{Pennec} X.~Pennec, Curvature effects on the empirical mean in Riemannian and affine manifolds: a non-asymptotic high concentration expansion in the small-sample regime, preprint, arXiv:1906.07418 (2019).
+\bibitem{vonDeylen} S.~W.~von Deylen, \emph{Numerical approximation in Riemannian manifolds by Karcher means}, PhD thesis, arXiv:1505.03710 (2015).
+\bibitem{SussmanI} R.~A.~Sussman, Weighed scalar averaging in LTB dust models, part I: statistical fluctuations and gravitational entropy, \emph{Class.\ Quantum Grav.} \textbf{30} (2013) 065015, doi:10.1088/0264-9381/30/6/065015; arXiv:1209.1962.
+\bibitem{SussmanII} R.~A.~Sussman, Weighed scalar averaging in LTB dust models, part II: a formalism of exact perturbations, \emph{Class.\ Quantum Grav.} \textbf{30} (2013) 065016, doi:10.1088/0264-9381/30/6/065016; arXiv:1301.0959.
+\bibitem{GrayVanhecke} A.~Gray, L.~Vanhecke, Riemannian geometry as determined by the volumes of small geodesic balls, \emph{Acta Math.} \textbf{142} (1979) 157--198, doi:10.1007/BF02395060.
+\bibitem{Hayward} S.~A.~Hayward, Gravitational energy in spherical symmetry, \emph{Phys.\ Rev.\ D} \textbf{53} (1996) 1938--1949, doi:10.1103/PhysRevD.53.1938; arXiv:gr-qc/9408002.
+\bibitem{GBH} J.~Garc\'ia-Bellido, T.~Haugb\o lle, Confronting Lema\^itre--Tolman--Bondi models with observational cosmology, \emph{JCAP} \textbf{04} (2008) 003, doi:10.1088/1475-7516/2008/04/003; arXiv:0802.1523.
+\bibitem{CFL} T.~Clifton, P.~G.~Ferreira, K.~Land, Living in a void: testing the Copernican principle with distant supernovae, \emph{Phys.\ Rev.\ Lett.} \textbf{101} (2008) 131302, doi:10.1103/PhysRevLett.101.131302; arXiv:0807.1443.
+\bibitem{MKMR} V.~Marra, E.~W.~Kolb, S.~Matarrese, A.~Riotto, Cosmological observables in a Swiss-cheese universe, \emph{Phys.\ Rev.\ D} \textbf{76} (2007) 123004, doi:10.1103/PhysRevD.76.123004; arXiv:0708.3622.
+\bibitem{BTT} N.~Brouzakis, N.~Tetradis, E.~Tzavara, The effect of large scale inhomogeneities on the luminosity distance, \emph{JCAP} \textbf{02} (2007) 013, doi:10.1088/1475-7516/2007/02/013; arXiv:astro-ph/0612179.
+\bibitem{AS23} N.~V.~Abrosimov, S.~V.~Stepanishchev, The volume of a trirectangular hyperbolic tetrahedron, \emph{Sib.\ \`Elektron.\ Mat.\ Izv.} \textbf{20} (2023), no.~1, 275--284, \url{http://semr.math.nsc.ru/v20/n1/p275-284.pdf}.
+\bibitem{AB25} N.~V.~Abrosimov, B.~P.~Bayzakova, The volume of a spherical trirectangular tetrahedron, \emph{Sib.\ \`Elektron.\ Mat.\ Izv.} \textbf{22} (2025), no.~1, 892--904, \url{http://semr.math.nsc.ru/v22/n1/p0892-0904.pdf}.
+\bibitem{SSW13} X.~Su, H.~Sun, Y.~Wang, Toponogov-type area comparison theorem of 2-dimensional manifolds, \emph{Commun.\ Contemp.\ Math.} \textbf{15} (2013), no.~3, 1350007, doi:10.1142/S0219199713500077.
+\bibitem{Berger81} M.~Berger, Une caract\'erisation purement m\'etrique des vari\'et\'es riemanniennes \`a courbure constante, in \emph{E.~B.~Christoffel: the influence of his work on mathematics and the physical sciences} (Aachen, 1979), Birkh\"auser (1981) 480--492.
+\bibitem{Berger85} M.~Berger, La g\'eom\'etrie m\'etrique des vari\'et\'es riemanniennes (variations sur la formule $a^2=b^2+c^2-2bc\cos\alpha$), \emph{Ast\'erisque}, hors s\'erie (1985) 9--66.
+\bibitem{SSW} X.~Su, H.~Sun, Y.~Wang, Pythagorean theorem \& curvature with lower or upper bound, \emph{Chin.\ Ann.\ Math.\ Ser.\ B} \textbf{43} (2022), no.~1, 95--114, doi:10.1007/s11401-022-0307-8; arXiv:1911.01019.
+\bibitem{vDGW} S.~W.~von Deylen, D.~Glickenstein, M.~Wardetzky, Distortion estimates for barycentric coordinates on Riemannian simplices, preprint, arXiv:1610.01168.
+\end{thebibliography}
+
+\end{document}
