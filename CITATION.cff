@@ -8,9 +8,11 @@ authors:
     affiliation: "Università degli Studi di Pavia"
     orcid: "https://orcid.org/0009-0004-4536-0285"
 version: "1.0.0"
+date-released: "2026-12-07"
 license:
   - MIT
   - CC-BY-4.0
+repository-code: "https://github.com/ImanetorX98/De-Gua-defect"
 keywords:
   - de Gua theorem
   - Riemannian geometry
